@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatih Köseoglu</title>
+<meta name="claude:search" content="Personal portfolio website of an aspiring game developer who works in product and operations in Vienna. A cinematic deep red page with a photorealistic skate wheel on the cover, very large condensed lettering, two game projects with their design decisions, work history and a contact link. Also called a personal site, online CV or developer portfolio.">
+<meta name="description" content="Fatih Köseoglu is an aspiring game developer who works in product and operations at KuCoin EU in Vienna.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:dark;--red:#b01018;--deep:#170306;--ink:#ffece6;--soft:#e3b9b1;--m:max(3.2vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--deep)}
+body{margin:0;background:var(--deep);color:var(--ink);font:400 18px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0}ul{padding:0;list-style:none}img{display:block}
+h1,h2,h3{font-family:"League Gothic","Arial Narrow",Impact,sans-serif;font-weight:400}
+h2{font-size:clamp(84px,12.5vw,210px);line-height:.88;padding-bottom:.1em}
+h3{font-size:clamp(34px,3.1vw,50px);line-height:1}
+p{max-width:36em;text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(90vw 90vh at 76% 30%,#d51f25,var(--red) 48%,#7d090f);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--m) clamp(20px,3.4vh,36px)}
+.cover nav{position:absolute;z-index:3;top:0;right:var(--m);left:var(--m);display:flex;gap:30px;padding-top:14px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+/* the eight letters of the surname fill the width, unless the window is too low for two rows */
+.cover{--f:min((100vw - 2*var(--m))/2.8,(100svh - 215px)/1.7)}
+h1{position:relative;z-index:1;font-size:var(--f);line-height:.93;text-transform:uppercase;margin-left:-.02em;white-space:nowrap;height:1.74em;display:flex;flex-direction:column;justify-content:flex-end}
+h1 span{display:block}h1 span:last-child{margin-bottom:-.1em}
+.wheel{position:absolute;z-index:2;width:calc(var(--f)*1.5);right:max(var(--m) - var(--f)*.12,50vw - var(--f)*1.75);bottom:calc(var(--f)*.8);height:auto;filter:drop-shadow(calc(var(--f)*.09) calc(var(--f)*.17) calc(var(--f)*.1) #4d0308b8)}
+.intro{position:relative;z-index:3;margin-top:clamp(16px,2.8vh,30px);max-width:none;font-size:clamp(18px,1.55vw,23px);line-height:1.35}
+@supports(animation-timeline:scroll()){.wheel{animation:drift linear both;animation-timeline:scroll();animation-range:0 100vh}@keyframes drift{to{transform:translateY(-16vh) rotate(-9deg)}}}
+@media(max-aspect-ratio:1/1){
+  .wheel{width:min(118vw,112svh - var(--f)*1.42 - 130px);right:-20vw;bottom:calc(var(--f)*1.42 + 100px)}
+  .cover nav{gap:24px}.intro{max-width:21em}}
+</style>
+<header class="cover" id="top">
+  <nav aria-label="Main"><a href="#games">Games</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+  <h1><span>Fatih</span> <span>Köseoglu</span></h1>
+  <img class="wheel" src="wheel.webp" width="1400" height="1400" alt="" fetchpriority="high">
+  <p class="intro">I am an aspiring game developer. By day I work in product and operations at KuCoin EU in Vienna.</p>
+</header>
+
+<main>
+<style>
+.game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}#games .art{object-position:64% 50%}
+.art{position:sticky;top:0;height:100svh;width:100%;object-fit:cover}
+.say{padding:clamp(56px,13vh,140px) var(--m) clamp(64px,14vh,150px) clamp(24px,5.5vw,96px)}
+.lead{margin-top:28px;font-size:clamp(20px,1.65vw,25px);line-height:1.42}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;margin:36px 0 clamp(64px,13vh,130px);color:var(--soft)}
+.facts dd{color:var(--ink)}
+.why{display:grid;gap:clamp(44px,8vh,80px)}.why p{margin-top:12px}
+.flip .say{order:-1;padding:clamp(56px,13vh,140px) clamp(24px,5.5vw,96px) clamp(64px,14vh,150px) var(--m);align-self:end}
+.flip .facts{margin-bottom:0}
+@media(max-width:820px){.game,.flip{grid-template-columns:minmax(0,1fr)}.art{position:static;height:auto;aspect-ratio:1}.say,.flip .say{order:0;padding:40px var(--m) 84px}.facts{margin-bottom:64px}}
+</style>
+<section class="game" id="games">
+  <img class="art" src="wheelz.jpg" width="1254" height="1254" alt="WheelZ game icon: two Roblox skaters racing shoulder to shoulder">
+  <div class="say">
+    <h2>WheelZ</h2>
+    <p class="lead">An inline skating game on Roblox. You skate an open city, link tricks, grinds and wallrides, and race other players. It takes its feel from Street Gears, an online game that shut down. My friends and I used to run our own server for it.</p>
+    <dl class="facts">
+      <dt>My part</dt><dd>Design, product decisions, playtesting</dd>
+      <dt>Made with</dt><dd>Roblox Studio, Blender, AI agents</dd>
+      <dt>Released</dt><dd>December 2026</dd>
+    </dl>
+    <div class="why">
+      <div><h3>A race should be won by the skater</h3><p>Everyone gets the same base stats in group races and time trials. Speed upgrades only count when you skate freely in the city.</p></div>
+      <div><h3>Pay for looks, never for speed</h3><p>Outfits and crate blades change how you look and nothing else.</p></div>
+      <div><h3>Four words per tutorial step</h3><p>Many players are kids, and kids skip text. So every step says what to do in four words at most, and after that the city is theirs.</p></div>
+      <div><h3>Clothes made one piece at a time</h3><p>Converting the outfits automatically was faster and looked worse. I threw the results out. Now each piece is rebuilt around the character in Blender and checked in the game.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="game flip">
+  <img class="art" src="shovel-for-eggs.jpg" width="1254" height="1254" loading="lazy" alt="Shovel For Eggs artwork: a Roblox character digging up a glowing egg beside a sleeping dragon">
+  <div class="say">
+    <h2>Shovel For Eggs</h2>
+    <p class="lead">Dig up an egg and get out before the mother monster wakes. The rarer the egg, the longer the dig, so every one is a bet against her timer.</p>
+    <dl class="facts">
+      <dt>My part</dt><dd>Design, pet models and rigs</dd>
+      <dt>Released</dt><dd>October 2026, retired in November</dd>
+    </dl>
+  </div>
+</section>
+
+<style>
+.work{padding:clamp(80px,17vh,190px) var(--m) clamp(80px,15vh,160px)}
+.jobs li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px 5vw;align-items:end;padding:clamp(28px,4.4vh,48px) 0;border-bottom:1px solid #ffece633}
+.jobs li:first-child{padding-top:0}
+.jobs h2{font-size:clamp(64px,10vw,168px)}
+.jobs p+p{margin-top:.6em}.jobs .when{color:var(--soft)}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 5vw;margin-top:clamp(56px,10vh,110px)}
+.more p{margin-top:10px}
+@media(max-width:820px){.jobs li,.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="work" id="work" aria-label="Work">
+  <ul class="jobs">
+    <li><h2>KuCoin EU</h2><div><p class="when">Product and operations, since 2026</p><p>I test releases, write documentation, and keep the teams in China and Europe in step. Before that I worked here in customer service and localization.</p></div></li>
+    <li><h2>HoYoverse, MEXC</h2><div><p class="when">Customer support</p><p>Helping players at a games publisher and customers at a crypto exchange.</p></div></li>
+    <li><h2>City of Vienna</h2><div><p class="when">Election department, 2022</p><p>Three months printing and organising voting cards for the presidential election.</p></div></li>
+  </ul>
+  <div class="more">
+    <div><h3>SignalDesk AI</h3><p>A web app I am building that reads support tickets and points out problems that keep coming back.</p></div>
+    <div><h3>History shorts</h3><p>One-minute history videos for YouTube, drawn with stick figures and assembled in Python.</p></div>
+    <div><h3>Languages</h3><p>German and Turkish are my native languages, and my English is C1. Matura with an IT focus.</p></div>
+  </div>
+</section>
+</main>
+
+<style>
+.end{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;overflow:hidden;background:#5a070b}
+.end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.end div{position:relative;width:44%;padding:0 var(--m) clamp(28px,6vh,60px) 0}
+.end h2{margin-bottom:22px}.end p{font-size:clamp(20px,1.65vw,25px)}
+.end small{display:block;margin-top:clamp(40px,10vh,110px);font-size:15px;color:var(--soft)}
+@media(max-width:820px){.end{min-height:0}.end img{position:static;height:auto;aspect-ratio:1.05;object-position:27% 50%}.end div{width:100%;padding:34px var(--m) 40px;background:var(--deep)}}
+</style>
+<footer class="end" id="contact">
+  <img src="macro.webp" width="1900" height="1000" loading="lazy" alt="">
+  <div><h2>Say hello</h2><p>The best place to reach me is <a href="https://www.linkedin.com/in/fatihkoeseoglu/">LinkedIn</a>.</p><small>Fatih Köseoglu, Vienna, Austria</small></div>
+</footer>
+</body>
+</html>
